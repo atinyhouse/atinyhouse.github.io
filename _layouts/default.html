@@ -3,28 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  
-  <!-- CSS -->
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}{% else %}{{ site.description | escape }}{% endif %}">
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/custom.css' | relative_url }}">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700">
+  <link rel="stylesheet" href="{{ '/assets/reading.css' | relative_url }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
-  
-  <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32x32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/favicon-16x16.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
 </head>
 <body>
-  <!-- 暗黑模式切换按钮 - 固定在页面最左边 -->
-  <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="切换暗黑模式">
-    <div class="theme-toggle-slider"></div>
-  </button>
-
-  <nav class="nav">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.body.dataset.theme = 'dark';
+    } catch (_) { /* Storage may be disabled. */ }
+  </script>
+  <nav class="nav" aria-label="主导航">
     <div class="nav-container">
       <a href="{{ '/' | relative_url }}" class="nav-title">A Tiny House</a>
       <ul>
@@ -33,46 +29,32 @@
         <li><a href="{{ '/about' | relative_url }}">About</a></li>
         <li><a href="{{ '/tags' | relative_url }}">Tags</a></li>
       </ul>
+      <button type="button" id="themeToggle" aria-label="深色模式">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
     </div>
   </nav>
-
+  <script>
+    (() => {
+      const toggle = document.getElementById('themeToggle');
+      toggle.setAttribute('aria-pressed', document.body.dataset.theme === 'dark');
+      toggle.addEventListener('click', () => {
+        const dark = document.body.dataset.theme !== 'dark';
+        if (dark) document.body.dataset.theme = 'dark';
+        else delete document.body.dataset.theme;
+        toggle.setAttribute('aria-pressed', dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) {}
+      });
+    })();
+  </script>
   <main>
     {{ content }}
   </main>
-
   <footer>
-    <span>
-      &copy; <time datetime="{{ site.time | date: '%Y' }}">{{ site.time | date: '%Y' }}</time> {{ site.author.name }}. Made with Jekyll.
-    </span>
+    <span>&copy; <time datetime="{{ site.time | date: '%Y' }}">{{ site.time | date: '%Y' }}</time> {{ site.author.name }}. Made with Jekyll.</span>
   </footer>
-
-  <script>
-    function toggleTheme() {
-      const body = document.body;
-      const themeToggle = document.getElementById('themeToggle');
-      
-      if (body.getAttribute('data-theme') === 'dark') {
-        body.removeAttribute('data-theme');
-        themeToggle.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-      } else {
-        body.setAttribute('data-theme', 'dark');
-        themeToggle.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      }
-    }
-
-    // 页面加载时检查保存的主题
-    document.addEventListener('DOMContentLoaded', function() {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark') {
-        document.body.setAttribute('data-theme', 'dark');
-        const themeToggle = document.getElementById('themeToggle');
-        if (themeToggle) {
-          themeToggle.setAttribute('data-theme', 'dark');
-        }
-      }
-    });
-  </script>
 </body>
 </html>
