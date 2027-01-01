@@ -12,6 +12,46 @@
   <link rel="stylesheet" href="{{ '/assets/custom.css' | relative_url }}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&amp;display=swap">
+  <style>
+    .ath-split {
+      --ink: #09090b; --dim: #606063; --line: #e9e9ea;
+      border-bottom: 1px solid var(--line);
+      font: 500 15px/1.3 'Instrument Sans', sans-serif;
+    }
+    [data-theme="dark"] .ath-split { --ink: #fff; --dim: #b6b6b8; --line: #323233; }
+    .ath-bar {
+      box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; position: relative; max-width: 1000px;
+      margin: auto; padding: 0 20px; min-height: 86px;
+    }
+    .ath-links { display: flex; gap: clamp(14px, 3vw, 36px); }
+    .ath-links:last-of-type { justify-content: flex-end; padding-right: 66px; }
+    .ath-split a, .ath-split button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; min-height: 44px; padding: 0; border: 0;
+      background: none; color: var(--dim); cursor: pointer;
+      font: inherit; text-decoration: none;
+    }
+    .ath-split .ath-home {
+      white-space: nowrap; padding: 0 40px; gap: 9px; color: var(--ink);
+      font-size: 17px; font-weight: 600; letter-spacing: .12em;
+    }
+    .ath-split button { position: absolute; right: 20px; color: var(--ink); }
+    .ath-split a:hover { color: var(--ink); text-decoration: none; }
+    .ath-split a[aria-current] {
+      font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 6px;
+    }
+    .ath-split :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .ath-split button:hover svg { opacity: .7; }
+    .ath-split [aria-pressed="true"] .ath-moon, .ath-split [aria-pressed="false"] .ath-sun { display: none; }
+    @media (max-width: 650px) {
+      .ath-bar { grid-template-columns: 1.12fr 1fr; gap: 0 5vw; padding: 6px 20px; }
+      .ath-split .ath-home { grid-area: 1 / 1 / 2 / 3; justify-self: center; padding: 0; }
+      .ath-split button { top: 6px; right: 9px; }
+      .ath-bar .ath-links { grid-row: 2; padding: 0; gap: 0; justify-content: space-between; font-size: 14px; }
+    }
+  </style>
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32x32.png' | relative_url }}">
@@ -19,22 +59,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
 </head>
 <body>
-  <!-- 暗黑模式切换按钮 - 固定在页面最左边 -->
-  <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="切换暗黑模式">
-    <div class="theme-toggle-slider"></div>
-  </button>
-
-  <nav class="nav">
-    <div class="nav-container">
-      <a href="{{ '/' | relative_url }}" class="nav-title">A Tiny House</a>
-      <ul>
-        <li><a href="{{ '/' | relative_url }}">Posts</a></li>
-        <li><a href="{{ '/thoughts' | relative_url }}">Thoughts</a></li>
-        <li><a href="{{ '/about' | relative_url }}">About</a></li>
-        <li><a href="{{ '/tags' | relative_url }}">Tags</a></li>
-      </ul>
-    </div>
-  </nav>
+  {% include split-header.html %}
 
   <main>
     {{ content }}
@@ -45,34 +70,5 @@
       &copy; <time datetime="{{ site.time | date: '%Y' }}">{{ site.time | date: '%Y' }}</time> {{ site.author.name }}. Made with Jekyll.
     </span>
   </footer>
-
-  <script>
-    function toggleTheme() {
-      const body = document.body;
-      const themeToggle = document.getElementById('themeToggle');
-      
-      if (body.getAttribute('data-theme') === 'dark') {
-        body.removeAttribute('data-theme');
-        themeToggle.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-      } else {
-        body.setAttribute('data-theme', 'dark');
-        themeToggle.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      }
-    }
-
-    // 页面加载时检查保存的主题
-    document.addEventListener('DOMContentLoaded', function() {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark') {
-        document.body.setAttribute('data-theme', 'dark');
-        const themeToggle = document.getElementById('themeToggle');
-        if (themeToggle) {
-          themeToggle.setAttribute('data-theme', 'dark');
-        }
-      }
-    });
-  </script>
 </body>
 </html>
