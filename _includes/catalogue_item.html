@@ -1,21 +1,9 @@
-<a href="{{ post.url | prepend: site.baseurl }}" class="catalogue-item">
-  {% if include.sticky == 'true' %}
-  <div class="catalogue-pinned">📌 精选文章</div>
-  {% endif %}
-  <div class="catalogue-time">{{ post.date | date: "%Y年%m月%d日" }}</div>
-  <div class="catalogue-title">{{ post.title }}</div>
-  <div class="catalogue-excerpt">
-    {% if post.excerpt_separator %}
-      {{ post.excerpt | strip_html }}
-    {% else %}
-      {{ post.content | strip_html | truncatewords: 30 }}
-    {% endif %}
+<a href="{{ post.url | relative_url }}" class="catalogue-item{% if include.sticky == 'true' %} featured{% endif %}">
+  <div class="byline">
+    {% if include.sticky == 'true' %}<span class="pick">精选文章</span>{% endif %}
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y年%m月%d日' }}</time>
+    {% for tag in post.tags %}<span class="topic">{{ tag | escape }}</span>{% endfor %}
   </div>
-  {% if post.tags %}
-  <div class="catalogue-tags">
-    {% for tag in post.tags %}
-    <span class="tag">{{ tag }}</span>
-    {% endfor %}
-  </div>
-  {% endif %}
+  <h2 class="catalogue-title">{{ post.title | escape }}</h2>
+  <div class="catalogue-excerpt">{{ post.excerpt | default: post.content | strip_html | strip | truncate: 150, '…' }}</div>
 </a>
