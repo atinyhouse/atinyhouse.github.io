@@ -1,0 +1,82 @@
+/* Reading layer for the existing Tale theme */
+body {
+  --bg-color: #fcfaf5;
+  --text-color: #302f29;
+  --text-shade: #22241e;
+  --text-tint: #70695e;
+  --border-color: #ded9ce;
+  --grey-4: #f2eee4;
+  --accent: #984027;
+  --book: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+}
+body[data-theme="dark"] {
+  --bg-color: #1c1d1b;
+  --text-color: #e2dfd5;
+  --text-shade: #faf5e9;
+  --text-tint: #bcb7ae;
+  --border-color: #43443e;
+  --grey-4: #282a26;
+  --accent: #f5a587;
+}
+body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nav { box-shadow: none; border-bottom: 1px solid var(--border-color); }
+.nav .nav-container {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; max-width: 1000px; padding: 9px 20px;
+}
+.nav .nav-container ul { position: static; transform: none; gap: 8px; margin-left: auto; }
+.nav li { margin: 0; padding: 0; opacity: 1; }
+.nav .nav-container a, #themeToggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 0 10px;
+  color: var(--text-color); background: transparent; border: 0;
+  font: 500 14px Inter, sans-serif; text-transform: none;
+  box-shadow: none; transform: none; cursor: pointer;
+}
+.nav .nav-container .nav-title { padding: 0; font: bold 19px var(--book); }
+.nav .nav-container a:hover, #themeToggle:hover { color: var(--accent); }
+#themeToggle .sun, [data-theme="dark"] #themeToggle .moon { display: none; }
+[data-theme="dark"] #themeToggle .sun { display: inline; }
+@media (max-width: 650px) {
+  .nav .nav-container { display: grid; grid-template-columns: 1fr auto; padding: 4px 16px; gap: 0; }
+  .nav .nav-container .nav-title { justify-self: start; }
+  .nav .nav-container ul { grid-area: 2 / 1 / 3 / 3; width: 100%; justify-content: space-between; }
+  .nav .nav-container li a { padding: 0; }
+  #themeToggle { grid-area: 1 / 2; }
+  body main { width: 100%; padding: 0 20px; }
+}
+.home-header { margin: 0; padding: clamp(32px, 5vw, 64px) 0; }
+.logo-text-main { font-family: var(--book); letter-spacing: .09em; }
+.logo-text-subtitle { color: var(--text-tint); }
+.catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5%; }
+.catalogue .catalogue-item, .catalogue .catalogue-item:hover {
+  grid-column: 1 / -1; min-width: 0; padding: 28px 0;
+  background: transparent; border: 0; border-top: 1px solid var(--border-color);
+  border-radius: 0; transition: none; text-decoration: none;
+}
+.catalogue .catalogue-item.featured { border-top: 2px solid var(--accent); }
+@media (min-width: 780px) {
+  .catalogue .catalogue-item.featured { grid-column: auto; padding-block: 32px 40px; }
+}
+.byline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font: 13px/1.6 Inter, sans-serif; color: var(--text-tint); }
+.pick { color: var(--accent); font-weight: 600; letter-spacing: .08em; }
+.topic { border-left: 1px solid var(--border-color); padding-left: 14px; }
+.catalogue h2.catalogue-title { margin: 10px 0 0; font: bold clamp(21px, 2vw, 25px)/1.45 var(--book); color: var(--text-shade); text-wrap: balance; }
+.catalogue .featured h2 { font-size: clamp(23px, 2.2vw, 29px); }
+.catalogue-item:is(:hover,:focus-visible) h2 { color: var(--accent); }
+.catalogue .catalogue-excerpt {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; font-size: 16px; line-height: 1.85; color: var(--text-tint);
+}
+.catalogue .featured .catalogue-excerpt { -webkit-line-clamp: 3; }
+.notion-post .post-content { max-width: 40rem; margin-inline: auto; overflow-wrap: anywhere; }
+.notion-post .post-content > p, .notion-post .post-content li { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.95; }
+.notion-post .post-content blockquote { border-color: var(--accent); padding: 1em clamp(16px, 3vw, 32px); }
+.notion-post .post-content a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+/* Override the original theme's fixed title size and light-only tags. */
+article.notion-post h1.post-title { font: bold clamp(26px, 4vw, 39px)/1.45 var(--book) !important; text-wrap: balance; }
+article .post-tags .tag { background: var(--grey-4) !important; color: var(--text-tint) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
