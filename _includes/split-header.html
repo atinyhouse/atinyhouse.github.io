@@ -1,0 +1,41 @@
+{% assign section = page.url | split: '/' | second %}
+{% assign parts = page.url | split: '/' %}
+{% assign section = parts[1] %}
+<nav class="ath-split" aria-label="主导航">
+  <div class="ath-bar">
+    <div class="ath-links">
+      <a href="{{ '/' | relative_url }}"{% unless section == 'thoughts' or section == 'about' or section == 'tags' %} aria-current="page"{% endunless %}>Posts</a>
+      <a href="{{ '/thoughts/' | relative_url }}"{% if section == 'thoughts' %} aria-current="page"{% endif %}>Thoughts</a>
+    </div>
+    <a class="ath-home" href="{{ '/' | relative_url }}" aria-label="小草庐 · A Tiny House">
+      <svg aria-hidden="true" fill="currentColor" width="19" height="24" viewBox="0 0 24 30"><path fill-rule="evenodd" d="M1 14 12 1l11 13v15h-8v-8H9v8H1zM5 15v4h4v-4zm10 0v4h4v-4z"/></svg>
+      <span>小草庐</span>
+    </a>
+    <div class="ath-links">
+      <a href="{{ '/about/' | relative_url }}"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ '/tags/' | relative_url }}"{% if section == 'tags' %} aria-current="page"{% endif %}>Tags</a>
+    </div>
+    <button id="themeToggle" aria-label="深色模式" aria-pressed="false" type="button">
+      <svg aria-hidden="true" fill="none" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24">
+        <g class="ath-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="ath-moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+<script>
+  (() => {
+    const toggle = document.getElementById('themeToggle');
+    function apply(dark) {
+      if (dark) document.body.dataset.theme = 'dark';
+      else delete document.body.dataset.theme;
+      toggle.setAttribute('aria-pressed', String(dark));
+    }
+    try { apply(localStorage.getItem('theme') === 'dark'); } catch (_) {}
+    toggle.addEventListener('click', () => {
+      const dark = document.body.dataset.theme !== 'dark';
+      apply(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) {}
+    });
+  })();
+</script>
